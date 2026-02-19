@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="title-wrap">
+        <span class="badge">Kanban</span>
+        <h1>Project Flow</h1>
+        <p>Keep your work moving.</p>
+      </div>
+      <div class="header-actions">
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="Search tasks" aria-label="Search tasks" />
+        </div>
+        <button id="themeToggle" class="ghost-button" type="button" aria-pressed="false">
+          Toggle Theme
+        </button>
+      </div>
+    </header>
+
+    <main class="board" id="board" aria-live="polite">
+      <section class="column" data-column="todo">
+        <header class="column-header">
+          <div>
+            <h2>To Do</h2>
+            <span class="counter" data-counter="todo">0</span>
+          </div>
+          <button class="add-task" data-add="todo" type="button">Add Task</button>
+        </header>
+        <div class="task-list" data-list="todo"></div>
+      </section>
+
+      <section class="column" data-column="inprogress">
+        <header class="column-header">
+          <div>
+            <h2>In Progress</h2>
+            <span class="counter" data-counter="inprogress">0</span>
+          </div>
+          <button class="add-task" data-add="inprogress" type="button">Add Task</button>
+        </header>
+        <div class="task-list" data-list="inprogress"></div>
+      </section>
+
+      <section class="column" data-column="done">
+        <header class="column-header">
+          <div>
+            <h2>Done</h2>
+            <span class="counter" data-counter="done">0</span>
+          </div>
+          <button class="add-task" data-add="done" type="button">Add Task</button>
+        </header>
+        <div class="task-list" data-list="done"></div>
+      </section>
+    </main>
+
+    <section class="column creator" id="columnCreator">
+      <div>
+        <h2>Add Column</h2>
+        <p>Create a new workflow lane.</p>
+      </div>
+      <button id="addColumnBtn" class="add-task" type="button">New Column</button>
+    </section>
+
+    <dialog id="taskModal" class="modal">
+      <form id="taskForm" method="dialog">
+        <header>
+          <h3 id="modalTitle">Add Task</h3>
+          <button type="button" class="icon-button" id="closeModal" aria-label="Close">
+            &times;
+          </button>
+        </header>
+        <div class="modal-body">
+          <label>
+            Title
+            <input id="taskTitle" type="text" name="title" required maxlength="80" />
+          </label>
+          <label>
+            Description
+            <textarea id="taskDescription" name="description" rows="3" maxlength="240"></textarea>
+          </label>
+          <label>
+            Due Date
+            <input id="taskDue" type="date" name="due" />
+          </label>
+          <label>
+            Priority
+            <select id="taskPriority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </div>
+        <footer>
+          <button type="button" class="ghost-button" id="cancelModal">Cancel</button>
+          <button type="submit" class="primary-button" id="saveTask">Save Task</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
